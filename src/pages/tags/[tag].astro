@@ -43,6 +43,7 @@ const { filteredPosts } = Astro.props;
                 meta={new Date(post.frontmatter.pubDate).toLocaleDateString(
                     "en-CA",
                 )}
+                icon="date"
                 description={post.frontmatter.description}
             />
         ))

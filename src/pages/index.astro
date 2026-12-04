@@ -4,5 +4,17 @@ const title = "Main";
 ---
 
 <BaseLayout frontmatter={{ title }}>
-    <div class="post glass"></div>
+    <!-- desktop: the empty panel as before -->
+    <div class="post glass home__placeholder"></div>
+
+    <!-- phone: just the picture (one per colour scheme) -->
+    <figure class="home__cover glass">
+        <picture>
+            <source
+                srcset="/images/cover-dark.webp"
+                media="(prefers-color-scheme: dark)"
+            />
+            <img src="/images/cover-light.webp" alt="" />
+        </picture>
+    </figure>
 </BaseLayout>

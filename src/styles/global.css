@@ -293,6 +293,14 @@ img {
     min-width: 0;
 }
 
+/* ---------- phone-only decorations (shown in the phone section) ---------- */
+
+.icon-chip,
+.card__arrow,
+.home__cover {
+    display: none;
+}
+
 /* ---------- card (post / tag list item) ---------- */
 
 .card {
@@ -512,24 +520,207 @@ img {
 
 /* ---------- small screens ---------- */
 
+/*
+ * Phones, after Fuwari: no wallpaper — a plain tinted page, a navbar card
+ * hanging from the top, solid rounded cards. Post lists read as one card
+ * split by dashed lines. The picture lives on the Main page as a cover.
+ */
 @media (max-width: 720px) {
+    :root {
+        --m-radius: 1rem;
+        --m-pad: 1.3rem;
+        --m-edge: 0.6rem;
+        --m-page: #f1eef8;
+        --m-card: #fdfcff;
+        --sys-wallpaper: none;
+    }
+
     body {
-        gap: 0.75rem;
-        padding-top: 0.75rem;
-        padding-bottom: 0.75rem;
+        gap: 0;
+        padding: 0;
+        min-height: 100svh;
+    }
+
+    body::before {
+        background: var(--m-page);
     }
 
     .sidebar {
         display: none;
     }
 
+    .glass {
+        border-radius: var(--m-radius);
+        background: var(--m-card);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 1px 3px var(--sys-color-panel-shadow);
+    }
+
+    /* navbar card */
+    .site-header {
+        padding: 0.55rem 0.5rem;
+        border-radius: 0 0 var(--m-radius) var(--m-radius);
+    }
+
     .nav--top {
-        gap: 0.4rem;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+        gap: 0.15rem;
     }
 
     .nav--top .nav__link {
-        padding: 0.1rem 0.6rem;
-        font-size: 0.95rem;
+        padding: 0.3rem 0.65rem;
+        border: 0;
+        border-radius: 0.6rem;
+        font-size: 1rem;
+        background: none;
+    }
+
+    .nav--top .nav__link:hover,
+    .nav--top .nav__link:focus-visible {
+        color: var(--sys-color-accent);
+        background: var(--sys-color-tint);
+    }
+
+    .nav--top .nav__link[aria-current="page"] {
+        color: var(--sys-color-accent);
+        background: var(--sys-color-tint);
+    }
+
+    .layout {
+        margin: 0.9rem var(--m-edge) 0;
+    }
+
+    .content {
+        gap: 0;
+    }
+
+    /* list: consecutive cards merge into one rounded sheet */
+    .card {
+        position: relative;
+        padding: var(--m-pad) var(--m-pad) calc(var(--m-pad) - 0.1rem);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .card:first-of-type {
+        border-top-left-radius: var(--m-radius);
+        border-top-right-radius: var(--m-radius);
+    }
+
+    .card:last-of-type {
+        border-bottom-left-radius: var(--m-radius);
+        border-bottom-right-radius: var(--m-radius);
+    }
+
+    .card:not(:last-of-type)::after {
+        content: "";
+        position: absolute;
+        left: var(--m-pad);
+        right: var(--m-pad);
+        bottom: 0;
+        border-bottom: 1.5px dashed var(--sys-color-rule);
+    }
+
+    .card__title {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .card__arrow {
+        display: inline;
+        margin-left: 0.35em;
+        color: var(--sys-color-accent-soft);
+    }
+
+    .card__meta {
+        display: flex;
+        align-items: center;
+        margin: 0.7rem 0 0.55rem;
+    }
+
+    .card__desc {
+        margin: 0;
+    }
+
+    /* little square icon badges, as in Fuwari's meta rows */
+    .icon-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 1.8rem;
+        height: 1.8rem;
+        margin-right: 0.55rem;
+        border-radius: 0.5rem;
+        color: var(--sys-color-accent-soft);
+        background: var(--sys-color-tint);
+    }
+
+    .icon-chip svg {
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+
+    /* Main page: the picture fills the space between navbar and footer */
+    .home__placeholder {
+        display: none;
+    }
+
+    .home__cover {
+        display: block;
+        position: relative;
+        flex: 1 0 auto;
+        min-height: 60svh;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .home__cover img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 52%;
+        /* cover-light has a thin frame drawn into the picture; zoom past it */
+        scale: 1.16;
+    }
+
+
+    /* post */
+    .post {
+        padding: 1.5rem var(--m-pad);
+    }
+
+    .post__title {
+        font-size: 1.75rem;
+    }
+
+    .post__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.1rem;
+        margin-top: 0.8rem;
+    }
+
+    .post__meta-item {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .post__meta-label,
+    .post__meta-sep {
+        display: none;
+    }
+
+    .post__desc {
+        margin-top: 0.8rem;
+        padding-bottom: 1.2rem;
+        border-bottom-style: dashed;
     }
 
     .post h2 {
@@ -537,8 +728,63 @@ img {
     }
 
     .astro-code {
-        margin-left: calc(var(--sys-panel-pad) * -0.5);
-        margin-right: calc(var(--sys-panel-pad) * -0.5);
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
         font-size: 0.8rem;
+    }
+
+    /* footer card: mirror of the navbar, sitting on the bottom edge */
+    .site-footer {
+        margin-top: 1rem;
+        padding: 0.8rem 1rem;
+        font-size: 0.85rem;
+        border-radius: var(--m-radius) var(--m-radius) 0 0;
+    }
+
+    /* cards rise in on page load */
+    .content>* {
+        animation: rise-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+
+    .content> :nth-child(2) {
+        animation-delay: 0.05s;
+    }
+
+    .content> :nth-child(3) {
+        animation-delay: 0.1s;
+    }
+
+    .content> :nth-child(4) {
+        animation-delay: 0.15s;
+    }
+
+    .content> :nth-child(n + 5) {
+        animation-delay: 0.2s;
+    }
+}
+
+@media (max-width: 720px) and (prefers-color-scheme: dark) {
+    :root {
+        /* plain near-black: purple only in the accents */
+        --m-page: #141416;
+        --m-card: #1f1f23;
+    }
+
+    /* the dark cover has the face higher up */
+    .home__cover img {
+        object-position: 50% 12%;
+    }
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.2rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content>* {
+        animation: none;
     }
 }

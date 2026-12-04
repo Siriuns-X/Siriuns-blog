@@ -1,17 +1,27 @@
 ---
+import Icon from "./Icon.astro";
+
 interface Props {
     href: string;
     title: string;
     meta?: string;
+    icon?: "date" | "tag";
     description?: string;
 }
-const { href, title, meta, description } = Astro.props;
+const { href, title, meta, icon, description } = Astro.props;
 ---
 
 <a class="card glass" href={href}>
     <h2 class="card__title">
-        {title}
+        {title}<span class="card__arrow" aria-hidden="true">›</span>
     </h2>
-    {meta && <p class="card__meta">{meta}</p>}
+    {
+        meta && (
+            <p class="card__meta">
+                {icon && <Icon name={icon} />}
+                {meta}
+            </p>
+        )
+    }
     {description && <p class="card__desc">{description}</p>}
 </a>

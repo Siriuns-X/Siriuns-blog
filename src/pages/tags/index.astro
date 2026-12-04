@@ -27,6 +27,7 @@ const uniqueTags = [...tagCounts.keys()].sort(
                 href={`/tags/${tag}`}
                 title={tag}
                 meta={`Articles with this tag: ${tagCounts.get(tag)}`}
+                icon="tag"
             />
         ))
     }

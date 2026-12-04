@@ -1,6 +1,7 @@
 ---
 import type { PostFrontmatter } from "../types";
 import BaseLayout from "./BaseLayout.astro";
+import Icon from "../components/Icon.astro";
 
 const { frontmatter } = Astro.props as { frontmatter: PostFrontmatter };
 const date = new Date(frontmatter.pubDate).toLocaleDateString("en-CA");
@@ -10,7 +11,17 @@ const date = new Date(frontmatter.pubDate).toLocaleDateString("en-CA");
     <article class="post glass">
         <h1 class="post__title">{frontmatter.title}</h1>
         <p class="post__meta">
-            Published on {date} · Written by {frontmatter.author}
+            <span class="post__meta-item">
+                <Icon name="date" />
+                <span class="post__meta-label">Published on </span>{date}
+            </span>
+            <span class="post__meta-sep"> · </span>
+            <span class="post__meta-item">
+                <Icon name="author" />
+                <span class="post__meta-label">Written by </span>{
+                    frontmatter.author
+                }
+            </span>
         </p>
         {
             frontmatter.description && (
