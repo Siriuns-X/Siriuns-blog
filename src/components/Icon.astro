@@ -1,0 +1,40 @@
+---
+// Small line icons for the phone layout (hidden on desktop by CSS).
+interface Props {
+    name: "date" | "author" | "tag";
+}
+const { name } = Astro.props;
+---
+
+<span class="icon-chip" aria-hidden="true">
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        {
+            name === "date" && (
+                <>
+                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+                    <path d="M3.5 10h17M8 3v4M16 3v4" />
+                </>
+            )
+        }
+        {
+            name === "author" && (
+                <>
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" />
+                </>
+            )
+        }
+        {
+            name === "tag" && (
+                <path d="M9 3.5 7 20.5M17 3.5l-2 17M4 9h16.5M3.5 15H20" />
+            )
+        }
+    </svg>
+</span>

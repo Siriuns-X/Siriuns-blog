@@ -1,345 +1,792 @@
 @import "satteri-mathml/style.css";
 
+/*
+ * Naming
+ *   tokens:  --ref-*  raw palette (named after the colours in background.png)
+ *            --sys-*  roles used by components (switch with light / dark)
+ *   classes: BEM — block__element--modifier
+ *            .site-header .site-footer .layout .sidebar .nav .card .post
+ *            .glass is the only utility class (frosted panel look)
+ */
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
+/* ---------- tokens ---------- */
+
 :root {
-    --ref-color-black: rgba(0, 0, 0, 1);
-    --ref-color-black-a10: rgba(0, 0, 0, 0.1);
-    --ref-color-black-a20: rgba(0, 0, 0, 0.2);
-    --ref-color-black-a30: rgba(0, 0, 0, 0.3);
-    --ref-color-black-a40: rgba(0, 0, 0, 0.4);
-    --ref-color-black-a50: rgba(0, 0, 0, 0.5);
-    --ref-color-black-a60: rgba(0, 0, 0, 0.6);
-    --ref-color-black-a70: rgba(0, 0, 0, 0.7);
-    --ref-color-black-a80: rgba(0, 0, 0, 0.8);
-    --ref-color-black-a90: rgba(0, 0, 0, 0.9);
+    /* palette picked from the background picture */
+    /* deep violet-black, replaces pure black text */
+    --ref-ink: #221c35;
+    --ref-ink-soft: #5d5474;
+    /* pale lavender, replaces pure white text */
+    --ref-mist: #f1ecfb;
+    --ref-mist-soft: #b9b0cc;
+    /* purples: Material Design "Deep Purple" palette
+       700 = text accent, 400 = icons / decoration, 200 = accent on dark */
+    --ref-violet: #512da8;
+    --ref-violet-soft: #7e57c2;
+    --ref-lavender: #b39ddb;
+    /* eyes / hair star */
+    --ref-gold: #c8901c;
+    --ref-gold-light: #f0c75e;
+    /* brighter, less orange: nav "current page" bar */
+    --ref-gold-bright: #f7d046;
+    /* dress shadow, used for dark panels */
+    --ref-night: #17132a;
 
-    --ref-color-white: rgba(255, 255, 255, 1);
-    --ref-color-white-a10: rgba(255, 255, 255, 0.1);
-    --ref-color-white-a20: rgba(255, 255, 255, 0.2);
-    --ref-color-white-a30: rgba(255, 255, 255, 0.3);
-    --ref-color-white-a40: rgba(255, 255, 255, 0.4);
-    --ref-color-white-a50: rgba(255, 255, 255, 0.5);
-    --ref-color-white-a60: rgba(255, 255, 255, 0.6);
-    --ref-color-white-a70: rgba(255, 255, 255, 0.7);
-    --ref-color-white-a80: rgba(255, 255, 255, 0.8);
-    --ref-color-white-a90: rgba(255, 255, 255, 0.9);
+    --sys-radius-lg: 14px;
+    --sys-radius-md: 8px;
+    --sys-radius-sm: 5px;
 
-    --ref-color-gray: rgba(127, 127, 127, 1);
+    --sys-font-body: "Noto Serif SC", "Source Han Serif SC", serif;
+    --sys-font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
 
-    --sys-color-scrollbar: rgba(60, 0, 255, 0.5);
+    /* desktop wallpaper; phones use a plain tinted background instead */
+    --sys-wallpaper: url("/images/background.png");
+
+    --sys-gutter: clamp(0.75rem, 4vw, 3rem);
+    --sys-panel-pad: clamp(1.1rem, 3vw, 2rem);
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        --sys-color-text: var(--ref-color-black);
-        --sys-color-text-hover: var(--ref-color-white);
+:root {
+    color-scheme: light;
 
-        --sys-color-nav-border: var(--ref-color-black-a70);
-        --sys-color-nav-border-hover: var(--ref-color-white-a50);
+    --sys-color-text: var(--ref-ink);
+    --sys-color-text-muted: var(--ref-ink-soft);
+    --sys-color-accent: var(--ref-violet);
+    --sys-color-accent-soft: var(--ref-violet-soft);
+    --sys-color-on-accent: #fff;
+    --sys-color-mark: var(--ref-gold);
+    --sys-color-mark-bright: var(--ref-gold-bright);
 
-        --sys-color-nav-background: var(--ref-color-white-a30);
-        --sys-color-nav-background-hover: var(--ref-color-black-a30);
+    --sys-color-panel: rgba(250, 247, 255, 0.6);
+    --sys-color-panel-strong: rgba(250, 247, 255, 0.8);
+    --sys-color-tint: rgba(81, 45, 168, 0.1);
+    --sys-color-panel-hover: rgba(250, 247, 255, 0.78);
+    --sys-color-panel-edge: rgba(81, 45, 168, 0.22);
+    --sys-color-panel-shadow: rgba(52, 32, 110, 0.14);
 
-        --sys-color-card-background: var(--ref-color-white-a50);
-        --sys-color-card-avatar: var(--ref-color-white);
-        --sys-color-card-shadow: var(--ref-color-white-a30);
-        --sys-color-card-border: var(--ref-color-black-a40);
+    --sys-color-nav: rgba(255, 255, 255, 0.4);
+    --sys-color-nav-edge: rgba(34, 28, 53, 0.55);
 
-        --sys-color-code-background: var(--ref-color-white-a30);
+    --sys-color-code: rgba(255, 255, 255, 0.55);
+    --sys-color-code-edge: rgba(81, 45, 168, 0.15);
+    --sys-color-code-inline: rgba(81, 45, 168, 0.1);
+    --sys-color-rule: rgba(34, 28, 53, 0.15);
 
-        .astro-code,
-        .astro-code span {
-            color: var(--shiki-light);
-        }
-    }
+    --sys-color-scrollbar: rgba(81, 45, 168, 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --sys-color-text: var(--ref-color-white);
-        --sys-color-text-hover: var(--ref-color-black);
+        color-scheme: dark;
 
-        --sys-color-nav-border: var(--ref-color-white-a50);
-        --sys-color-nav-border-hover: var(--ref-color-black-a50);
+        --sys-color-text: var(--ref-mist);
+        --sys-color-text-muted: var(--ref-mist-soft);
+        --sys-color-accent: var(--ref-lavender);
+        --sys-color-accent-soft: var(--ref-lavender);
+        --sys-color-on-accent: var(--ref-night);
+        --sys-color-mark: var(--ref-gold-light);
+        --sys-color-mark-bright: var(--ref-gold-bright);
 
-        --sys-color-nav-background: var(--ref-color-black-a30);
-        --sys-color-nav-background-hover: var(--ref-color-white-a30);
+        --sys-color-panel: rgba(23, 19, 42, 0.64);
+        --sys-color-panel-strong: rgba(23, 19, 42, 0.76);
+        --sys-color-tint: rgba(179, 157, 219, 0.14);
+        --sys-color-panel-hover: rgba(23, 19, 42, 0.78);
+        --sys-color-panel-edge: rgba(179, 157, 219, 0.22);
+        --sys-color-panel-shadow: rgba(0, 0, 0, 0.35);
 
-        --sys-color-card-background: var(--ref-color-black-a60);
-        --sys-color-card-avatar: var(--ref-color-black);
-        --sys-color-card-shadow: var(--ref-color-black-a50);
-        --sys-color-card-border: var(--ref-color-white-a40);
+        --sys-color-nav: rgba(23, 19, 42, 0.35);
+        --sys-color-nav-edge: rgba(241, 236, 251, 0.5);
 
-        --sys-color-code-background: var(--ref-color-black-a30);
+        --sys-color-code: rgba(10, 8, 20, 0.45);
+        --sys-color-code-edge: rgba(179, 157, 219, 0.15);
+        --sys-color-code-inline: rgba(179, 157, 219, 0.14);
+        --sys-color-rule: rgba(241, 236, 251, 0.15);
 
-        .astro-code,
-        .astro-code span {
-            color: var(--shiki-dark);
-        }
+        --sys-color-scrollbar: rgba(179, 157, 219, 0.55);
     }
 }
+
+/* ---------- base ---------- */
 
 html {
     overflow-y: scroll;
     scrollbar-color: var(--sys-color-scrollbar) transparent;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--sys-color-scrollbar);
+    scrollbar-width: thin;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     display: grid;
     grid-template-rows: auto 1fr auto;
     gap: 1rem;
-    margin: 1.5rem clamp(1rem, 6vw, 4rem);
-    min-height: calc(100vh - 3rem);
-    background-image: url("/images/background.png");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-    font-family:
-        "Noto Serif SC",
-        system-ui,
-        sans-serif;
-}
-
-.header {
-    padding: 1rem;
-    text-align: center;
-}
-
-.footer {
-    padding: 1rem;
-    font-size: large;
-    text-align: center;
-    color: var(--sys-color-text);
-}
-
-
-.navigation {
-    display: flex;
-    justify-content: center;
-}
-
-.navigation a {
-    border-style: solid;
-    border-color: var(--sys-color-nav-border);
-    border-radius: 7px;
-
-    color: var(--sys-color-text);
-    text-decoration: none;
-
-    background-color: var(--sys-color-nav-background);
-    transition:
-        color 0.3s ease,
-        border-color 0.3s ease,
-        background-color 0.3s ease;
-}
-
-.navigation a:hover {
-    border-color: var(--sys-color-nav-border-hover);
-    border-radius: 7px;
-
-    color: var(--sys-color-text-hover);
-
-    background-color: var(--sys-color-nav-background-hover);
-}
-
-.navigation--header {
-    flex-direction: row;
-    gap: 1rem;
-}
-
-.navigation--header a {
+    min-height: 100vh;
     margin: 0;
-    padding: 0.3rem 0.7rem;
-    border-width: 2px;
-    text-align: center;
-}
+    padding: 1.25rem var(--sys-gutter);
 
-.navigation--main {
-    flex-direction: column;
-    gap: 0.3rem;
-}
-
-.navigation--main a {
-    margin: 0;
-    padding: 0.3rem;
-    border-width: 3px;
-    font-size: x-large;
-    text-align: center;
-}
-
-
-
-.main {
-    display: flex;
-    gap: 1rem;
-}
-
-
-.main__sidebar {
-    position: sticky;
-    top: 1rem;
-
-    display: grid;
-    grid-template-rows: auto auto auto;
-    gap: 0.3rem;
-
-    flex: 0 0 min-content;
-    align-self: flex-start;
-
-    padding: 1.25rem;
-}
-
-.main__sidebar p {
-    margin: 0;
-    font-size: xx-large;
-    text-align: center;
+    font-family: var(--sys-font-body);
+    line-height: 1.75;
     color: var(--sys-color-text);
+
+    background: none;
 }
 
-.main__sidebar img {
-    display: block;
+/* the wallpaper sits on its own fixed layer: background-attachment: fixed
+   is ignored by iOS Safari, a fixed pseudo-element is not */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #e9e4f5 var(--sys-wallpaper) center / cover no-repeat;
 }
 
-
-.main__avatar {
-    display: block;
-    width: 100%;
-    border-radius: 7%;
-    box-shadow: 0 0 10px var(--sys-color-card-avatar);
+::selection {
+    color: var(--sys-color-on-accent);
+    background: var(--sys-color-accent);
 }
-
-
-.main__content {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    align-items: start;
-
-    flex: 1;
-    align-self: stretch;
-
-    min-width: 0;
-}
-
-.main__content strong {
-    text-decoration-line: underline;
-    text-decoration-thickness: 0.1em;
-    text-underline-offset: 0.2em;
-}
-
-.main__content--card {
-    padding: 2rem;
-
-    color: var(--sys-color-text);
-    text-decoration: none;
-}
-
-.main__content--card> :first-child {
-    margin-top: 0;
-}
-
-.main__content--card> :last-child {
-    margin-bottom: 0;
-}
-
-.main__content--post {
-    min-height: 100%;
-    min-width: 0;
-    padding: 2rem;
-    color: var(--sys-color-text);
-}
-
-.main__content--post .katex-display {
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-}
-
-.main__content--post> :first-child {
-    margin-top: 0;
-}
-
-.main__content--post> :last-child {
-    margin-bottom: 0;
-}
-
-
-
-.glass-card {
-    border-radius: 12px;
-
-    background: var(--sys-color-card-background);
-    backdrop-filter: blur(6px) saturate(100%);
-    -webkit-backdrop-filter: blur(6px) saturate(100%);
-    box-shadow:
-        0 0 6px var(--sys-color-card-shadow),
-        inset 0 0 0 1px var(--sys-color-card-border);
-}
-
-
-.astro-code {
-    margin: 1.5rem 0;
-    padding: 1rem;
-    border-radius: 7px;
-
-    font-size: 0.9rem;
-    line-height: 1.6;
-
-    background-color: var(--sys-color-code-background);
-}
-
-.astro-code code {
-    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
-}
-
-:not(pre)>code {
-    padding: 0.1em 0.35em;
-    border-radius: 0.2em;
-
-    font-size: 1.4em;
-
-    background-color: var(--sys-color-code-background);
-}
-
-
-@media (max-width: 720px) {
-    .main__sidebar {
-        display: none;
-    }
-}
-
-/* @font-face {
-    font-family: "NewCMMath";
-    src: url('../fonts/NewCMMath-Book.woff2') format('woff2');
-}
-
-math {
-    font-family: "NewCMMath", math;
-} */
 
 a {
-    color: var(--sys-color-text);
-}
-
-a:visited {
-    color: var(--sys-color-text);
+    color: var(--sys-color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
 }
 
 img {
     max-width: 100%;
     height: auto;
+}
+
+/* ---------- glass (utility) ---------- */
+
+.glass {
+    border-radius: var(--sys-radius-lg);
+    background: var(--sys-color-panel);
+    backdrop-filter: blur(8px) saturate(120%);
+    -webkit-backdrop-filter: blur(8px) saturate(120%);
+    box-shadow:
+        0 4px 18px var(--sys-color-panel-shadow),
+        inset 0 0 0 1px var(--sys-color-panel-edge);
+}
+
+/* ---------- nav ---------- */
+
+.nav {
+    display: flex;
+}
+
+.nav__link {
+    border: 1.5px solid var(--sys-color-nav-edge);
+    border-radius: var(--sys-radius-md);
+
+    color: var(--sys-color-text);
+    text-align: center;
+    text-decoration: none;
+
+    background-color: var(--sys-color-nav);
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.nav__link:hover,
+.nav__link:focus-visible {
+    border-color: var(--sys-color-accent);
+    color: var(--sys-color-on-accent);
+    background-color: var(--sys-color-accent);
+    outline: none;
+}
+
+.nav__link[aria-current="page"] {
+    border-color: var(--sys-color-accent);
+    color: var(--sys-color-accent);
+    box-shadow: inset 0 -3px 0 var(--sys-color-mark-bright);
+}
+
+.nav__link[aria-current="page"]:hover {
+    color: var(--sys-color-on-accent);
+}
+
+.nav--top {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.9rem;
+}
+
+.nav--top .nav__link {
+    padding: 0.2rem 0.75rem;
+}
+
+.nav--side {
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.nav--side .nav__link {
+    padding: 0.2rem 0.5rem;
+    font-size: 1.3rem;
+}
+
+/* ---------- header / footer ---------- */
+
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+}
+
+.site-footer {
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    text-align: center;
+    color: var(--sys-color-text-muted);
+}
+
+/* ---------- layout ---------- */
+
+.layout {
+    display: flex;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.sidebar {
+    position: sticky;
+    top: 1rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    flex: 0 0 9.5rem;
+    align-self: flex-start;
+
+    padding: 1.1rem;
+}
+
+.sidebar__avatar {
+    display: block;
+    width: 100%;
+    border-radius: 10%;
+    box-shadow: 0 2px 10px var(--sys-color-panel-shadow);
+}
+
+.sidebar__name {
+    margin: 0.1rem 0 0.2rem;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    flex: 1;
+    min-width: 0;
+}
+
+/* ---------- phone-only decorations (shown in the phone section) ---------- */
+
+.icon-chip,
+.card__arrow,
+.home__cover {
+    display: none;
+}
+
+/* ---------- card (post / tag list item) ---------- */
+
+.card {
+    display: block;
+    padding: var(--sys-panel-pad);
+
+    color: var(--sys-color-text);
+    text-decoration: none;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        background-color: var(--sys-color-panel-hover);
+        transform: translateY(-2px);
+    }
+
+    .card:hover .card__title {
+        color: var(--sys-color-accent);
+    }
+}
+
+.card__title {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+    line-height: 1.35;
+}
+
+.card__meta {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sys-color-text-muted);
+}
+
+.card__desc {
+    margin: 0.25rem 0 0;
+}
+
+/* ---------- post ---------- */
+
+.post {
+    flex: 1 0 auto;
+    /* a single panel fills the column down to the footer, even when empty */
+    min-width: 0;
+    padding: var(--sys-panel-pad);
+    overflow-wrap: break-word;
+}
+
+.post> :first-child {
+    margin-top: 0;
+}
+
+.post> :last-child {
+    margin-bottom: 0;
+}
+
+.post__title {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+    line-height: 1.3;
+}
+
+.post__meta {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sys-color-text-muted);
+}
+
+.post__desc {
+    margin: 0.3rem 0 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--sys-color-rule);
+    color: var(--sys-color-text-muted);
+}
+
+.post h2 {
+    margin: 2.2rem 0 0.8rem;
+    font-size: 1.45rem;
+    line-height: 1.4;
+}
+
+/* the small gold star from the hair ornament */
+.post h2::before {
+    content: "✦";
+    margin-right: 0.45em;
+    font-size: 0.75em;
+    vertical-align: 0.12em;
+    color: var(--sys-color-mark);
+}
+
+.post h3 {
+    margin: 1.6rem 0 0.6rem;
+    font-size: 1.2rem;
+}
+
+.post strong {
+    text-decoration-line: underline;
+    text-decoration-color: var(--sys-color-mark);
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.22em;
+}
+
+.post blockquote {
+    margin: 1.2rem 0;
+    padding: 0.6rem 1rem;
+    border-left: 3px solid var(--sys-color-accent);
+    border-radius: 0 var(--sys-radius-sm) var(--sys-radius-sm) 0;
+    background: var(--sys-color-code);
+}
+
+.post blockquote> :first-child {
+    margin-top: 0;
+}
+
+.post blockquote> :last-child {
+    margin-bottom: 0;
+}
+
+.post hr {
+    margin: 2rem 0;
+    border: 0;
+    border-top: 1px solid var(--sys-color-rule);
+}
+
+.post table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.post th,
+.post td {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--sys-color-rule);
+}
+
+.post th {
+    background: var(--sys-color-code);
+}
+
+.post img {
+    border-radius: var(--sys-radius-md);
+}
+
+.post ul,
+.post ol {
+    padding-left: 1.4rem;
+}
+
+.post math[display="block"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* ---------- code ---------- */
+
+.astro-code {
+    margin: 1.4rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: var(--sys-radius-md);
+
+    font-size: 0.875rem;
+    line-height: 1.6;
+
+    background-color: var(--sys-color-code);
+    box-shadow: inset 0 0 0 1px var(--sys-color-code-edge);
+}
+
+/* language label (Shiki writes data-language on <pre>); sticky so it stays put on horizontal scroll */
+.astro-code[data-language]:not([data-language="plaintext"])::before {
+    content: attr(data-language);
+    position: sticky;
+    left: 0;
+    display: block;
+    margin: -0.45rem -0.35rem 0.2rem 0;
+
+    font-family: var(--sys-font-mono);
+    font-size: 0.7rem;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-align: right;
+    color: var(--sys-color-text-muted);
+    opacity: 0.75;
+}
+
+.astro-code,
+.astro-code span {
+    color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+
+    .astro-code,
+    .astro-code span {
+        color: var(--shiki-dark);
+    }
+}
+
+.astro-code code,
+:not(pre)>code {
+    font-family: var(--sys-font-mono);
+}
+
+:not(pre)>code {
+    padding: 0.1em 0.35em;
+    border-radius: var(--sys-radius-sm);
+    font-size: 0.88em;
+    background-color: var(--sys-color-code-inline);
+    box-shadow: inset 0 0 0 1px var(--sys-color-code-edge);
+}
+
+/* ---------- small screens ---------- */
+
+/*
+ * Phones, after Fuwari: no wallpaper — a plain tinted page, a navbar card
+ * hanging from the top, solid rounded cards. Post lists read as one card
+ * split by dashed lines. The picture lives on the Main page as a cover.
+ */
+@media (max-width: 720px) {
+    :root {
+        --m-radius: 1rem;
+        --m-pad: 1.3rem;
+        --m-edge: 0.6rem;
+        --m-page: #f1eef8;
+        --m-card: #fdfcff;
+        --sys-wallpaper: none;
+    }
+
+    body {
+        gap: 0;
+        padding: 0;
+        min-height: 100svh;
+    }
+
+    body::before {
+        background: var(--m-page);
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .glass {
+        border-radius: var(--m-radius);
+        background: var(--m-card);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 1px 3px var(--sys-color-panel-shadow);
+    }
+
+    /* navbar card */
+    .site-header {
+        padding: 0.55rem 0.5rem;
+        border-radius: 0 0 var(--m-radius) var(--m-radius);
+    }
+
+    .nav--top {
+        flex-wrap: nowrap;
+        justify-content: space-around;
+        gap: 0.15rem;
+    }
+
+    .nav--top .nav__link {
+        padding: 0.3rem 0.65rem;
+        border: 0;
+        border-radius: 0.6rem;
+        font-size: 1rem;
+        background: none;
+    }
+
+    .nav--top .nav__link:hover,
+    .nav--top .nav__link:focus-visible {
+        color: var(--sys-color-accent);
+        background: var(--sys-color-tint);
+    }
+
+    .nav--top .nav__link[aria-current="page"] {
+        color: var(--sys-color-accent);
+        background: var(--sys-color-tint);
+    }
+
+    .layout {
+        margin: 0.9rem var(--m-edge) 0;
+    }
+
+    .content {
+        gap: 0;
+    }
+
+    /* list: consecutive cards merge into one rounded sheet */
+    .card {
+        position: relative;
+        padding: var(--m-pad) var(--m-pad) calc(var(--m-pad) - 0.1rem);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .card:first-of-type {
+        border-top-left-radius: var(--m-radius);
+        border-top-right-radius: var(--m-radius);
+    }
+
+    .card:last-of-type {
+        border-bottom-left-radius: var(--m-radius);
+        border-bottom-right-radius: var(--m-radius);
+    }
+
+    .card:not(:last-of-type)::after {
+        content: "";
+        position: absolute;
+        left: var(--m-pad);
+        right: var(--m-pad);
+        bottom: 0;
+        border-bottom: 1.5px dashed var(--sys-color-rule);
+    }
+
+    .card__title {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .card__arrow {
+        display: inline;
+        margin-left: 0.35em;
+        color: var(--sys-color-accent-soft);
+    }
+
+    .card__meta {
+        display: flex;
+        align-items: center;
+        margin: 0.7rem 0 0.55rem;
+    }
+
+    .card__desc {
+        margin: 0;
+    }
+
+    /* little square icon badges, as in Fuwari's meta rows */
+    .icon-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 1.8rem;
+        height: 1.8rem;
+        margin-right: 0.55rem;
+        border-radius: 0.5rem;
+        color: var(--sys-color-accent-soft);
+        background: var(--sys-color-tint);
+    }
+
+    .icon-chip svg {
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+
+    /* Main page: the picture fills the space between navbar and footer */
+    .home__placeholder {
+        display: none;
+    }
+
+    .home__cover {
+        display: block;
+        position: relative;
+        flex: 1 0 auto;
+        min-height: 60svh;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .home__cover img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 52%;
+        /* cover-light has a thin frame drawn into the picture; zoom past it */
+        scale: 1.16;
+    }
+
+
+    /* post */
+    .post {
+        padding: 1.5rem var(--m-pad);
+    }
+
+    .post__title {
+        font-size: 1.75rem;
+    }
+
+    .post__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.1rem;
+        margin-top: 0.8rem;
+    }
+
+    .post__meta-item {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .post__meta-label,
+    .post__meta-sep {
+        display: none;
+    }
+
+    .post__desc {
+        margin-top: 0.8rem;
+        padding-bottom: 1.2rem;
+        border-bottom-style: dashed;
+    }
+
+    .post h2 {
+        font-size: 1.3rem;
+    }
+
+    .astro-code {
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+        font-size: 0.8rem;
+    }
+
+    /* footer card: mirror of the navbar, sitting on the bottom edge */
+    .site-footer {
+        margin-top: 1rem;
+        padding: 0.8rem 1rem;
+        font-size: 0.85rem;
+        border-radius: var(--m-radius) var(--m-radius) 0 0;
+    }
+
+    /* cards rise in on page load */
+    .content>* {
+        animation: rise-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+
+    .content> :nth-child(2) {
+        animation-delay: 0.05s;
+    }
+
+    .content> :nth-child(3) {
+        animation-delay: 0.1s;
+    }
+
+    .content> :nth-child(4) {
+        animation-delay: 0.15s;
+    }
+
+    .content> :nth-child(n + 5) {
+        animation-delay: 0.2s;
+    }
+}
+
+@media (max-width: 720px) and (prefers-color-scheme: dark) {
+    :root {
+        /* plain near-black: purple only in the accents */
+        --m-page: #141416;
+        --m-card: #1f1f23;
+    }
+
+    /* the dark cover has the face higher up */
+    .home__cover img {
+        object-position: 50% 12%;
+    }
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.2rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content>* {
+        animation: none;
+    }
 }

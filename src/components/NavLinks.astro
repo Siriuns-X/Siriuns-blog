@@ -1,0 +1,27 @@
+---
+const links = [
+    { href: "/", label: "Main" },
+    { href: "/about", label: "About" },
+    { href: "/blog", label: "Blogs", also: "/posts" },
+    { href: "/tags", label: "Tags" },
+    { href: "/log", label: "Log" },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (l: (typeof links)[number]) =>
+    l.href === "/"
+        ? path === "/"
+        : path.startsWith(l.href) || (!!l.also && path.startsWith(l.also));
+---
+
+{
+    links.map((l) => (
+        <a
+            class="nav__link"
+            href={l.href}
+            aria-current={isCurrent(l) ? "page" : undefined}
+        >
+            {l.label}
+        </a>
+    ))
+}

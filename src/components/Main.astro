@@ -1,20 +1,16 @@
 ---
-import "../styles/global.css";
+import NavLinks from "./NavLinks.astro";
 ---
 
-<div class="main">
-    <aside class="main__sidebar glass-card">
-        <img src="/images/avatar.png" class="main__avatar" />
-        <p>Siriuns</p>
-        <nav class="navigation navigation--main">
-            <a href="/">Main</a>
-            <a href="/about">About</a>
-            <a href="/blog">Blogs</a>
-            <a href="/tags">Tags</a>
-            <a href="/log">Log</a>
+<div class="layout">
+    <aside class="sidebar glass">
+        <img class="sidebar__avatar" src="/images/avatar.png" alt="Siriuns" />
+        <p class="sidebar__name">Siriuns</p>
+        <nav class="nav nav--side">
+            <NavLinks />
         </nav>
     </aside>
-    <main class="main__content">
+    <main class="content">
         <slot />
     </main>
 </div>
