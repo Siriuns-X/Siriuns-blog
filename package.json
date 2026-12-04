@@ -17,13 +17,10 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.18",
     "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.0.2",
+    "astro": "^7.4.14",
     "astro-seo": "^1.1.0",
     "hast-util-from-html": "^2.0.3",
-    "katex": "^0.17.0",
     "math-core": "^0.6.4",
-    "rehype-katex": "^7.0.1",
-    "remark-math": "^6.0.0",
     "satteri-mathml": "^0.1.1"
   },
   "devDependencies": {
