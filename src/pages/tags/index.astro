@@ -26,7 +26,7 @@ const uniqueTags = [...tagCounts.keys()].sort(
             <GlassCard
                 href={`/tags/${tag}`}
                 title={tag}
-                content={`Articles with this tag: ${tagCounts.get(tag)}`}
+                meta={`Articles with this tag: ${tagCounts.get(tag)}`}
             />
         ))
     }

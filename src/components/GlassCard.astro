@@ -1,14 +1,17 @@
 ---
-import "../styles/global.css";
 interface Props {
     href: string;
     title: string;
-    content: string;
+    meta?: string;
+    description?: string;
 }
-const { href, title, content } = Astro.props;
+const { href, title, meta, description } = Astro.props;
 ---
 
-<a class="main__content--card glass-card" href={href}>
-    <h1>{title}</h1>
-    <p set:html={content} />
+<a class="card glass" href={href}>
+    <h2 class="card__title">
+        {title}
+    </h2>
+    {meta && <p class="card__meta">{meta}</p>}
+    {description && <p class="card__desc">{description}</p>}
 </a>

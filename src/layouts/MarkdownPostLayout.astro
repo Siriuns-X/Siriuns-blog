@@ -3,20 +3,20 @@ import type { PostFrontmatter } from "../types";
 import BaseLayout from "./BaseLayout.astro";
 
 const { frontmatter } = Astro.props as { frontmatter: PostFrontmatter };
+const date = new Date(frontmatter.pubDate).toLocaleDateString("en-CA");
 ---
 
 <BaseLayout frontmatter={frontmatter}>
-    <div class="main__content--post glass-card">
-        <h1>{frontmatter.title}</h1>
-        <p>
-            Published on: {
-                new Date(frontmatter.pubDate).toLocaleDateString("en-CA")
-            }
+    <article class="post glass">
+        <h1 class="post__title">{frontmatter.title}</h1>
+        <p class="post__meta">
+            Published on {date} · Written by {frontmatter.author}
         </p>
-        <p>
-            Written by: {frontmatter.author}<br />
-            description: {frontmatter.description}
-        </p>
+        {
+            frontmatter.description && (
+                <p class="post__desc">{frontmatter.description}</p>
+            )
+        }
         <slot />
-    </div>
+    </article>
 </BaseLayout>

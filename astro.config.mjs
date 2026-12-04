@@ -15,8 +15,8 @@ export default defineConfig({
         shikiConfig: {
             defaultColor: false,
             themes: {
-                light: "github-light",
-                dark: "github-dark",
+                light: "catppuccin-latte",
+                dark: "rose-pine-moon",
             },
         },
 

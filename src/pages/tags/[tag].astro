@@ -40,7 +40,10 @@ const { filteredPosts } = Astro.props;
             <GlassCard
                 href={post.url}
                 title={post.frontmatter.title}
-                content={`Published on: ${post.frontmatter.pubDate.toString().slice(0, 10)}`}
+                meta={new Date(post.frontmatter.pubDate).toLocaleDateString(
+                    "en-CA",
+                )}
+                description={post.frontmatter.description}
             />
         ))
     }

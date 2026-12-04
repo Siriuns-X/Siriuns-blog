@@ -21,8 +21,10 @@ const sortedPosts = allPosts.toSorted(
             <GlassCard
                 href={post.url}
                 title={post.frontmatter.title}
-                content={`Published on: ${new Date(post.frontmatter.pubDate).toLocaleDateString("en-CA")}<br/>
-                Description: ${post.frontmatter.description}`}
+                meta={new Date(post.frontmatter.pubDate).toLocaleDateString(
+                    "en-CA",
+                )}
+                description={post.frontmatter.description}
             />
         ))
     }
